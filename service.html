@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cossé — Services</title>
+
+  <style>
+    :root{
+      --bg:#ececec;
+      --black:#111111;
+      --text:#111111;
+      --white:#ffffff;
+      --container:1280px;
+      --radius-pill:999px;
+      --transition:0.25s ease;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img,
+    video{
+      display:block;
+      max-width:100%;
+    }
+
+    .container{
+      width:min(100% - 64px, var(--container));
+      margin-inline:auto;
+    }
+
+    /* HEADER */
+    .site-header{
+      width:100%;
+      background:#111111;
+      position:sticky;
+      top:0;
+      z-index:999;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav{
+      height:92px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      flex-shrink:0;
+    }
+
+    .logo img{
+      width:132px;
+      object-fit:contain;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:64px;
+    }
+
+    .nav-link{
+      color:#ffffff;
+      font-size:17px;
+      font-weight:700;
+      transition:opacity var(--transition);
+    }
+
+    .nav-link:hover{
+      opacity:0.75;
+    }
+
+    .nav-cta{
+      height:54px;
+      padding-inline:26px;
+      border-radius:999px;
+      border:2px solid rgba(255,255,255,0.9);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      color:#ffffff;
+      font-size:17px;
+      font-weight:700;
+      transition:background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .nav-cta:hover{
+      background:#fff;
+      color:#111;
+      transform:translateY(-2px);
+    }
+
+    .nav-cta span{
+      font-size:22px;
+      line-height:1;
+      margin-top:-2px;
+    }
+/* HERO */
+.services-hero{
+  width:100%;
+  padding-top:28px;
+  padding-bottom:70px;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+.services-hero__wrap{
+  display:grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 560px);
+  align-items:start;
+  gap:20px;
+}
+
+.services-copy{
+  padding-left:8px;
+  padding-top:18px;
+  max-width:620px;
+}
+
+.services-kicker{
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:18px;
+  color:#202020;
+}
+
+.services-title{
+  font-size:clamp(58px, 6vw, 86px);
+  line-height:0.94;
+  letter-spacing:-0.07em;
+  font-weight:900;
+  color:#000000;
+  margin-bottom:28px;
+  max-width:640px;
+}
+
+.services-description{
+  max-width:520px;
+  font-size:20px;
+  line-height:1.22;
+  color:#1c1c1c;
+  font-weight:600;
+  margin-bottom:36px;
+}
+
+.hero-btn{
+  height:64px;
+  padding-inline:34px;
+  border-radius:999px;
+  background:#000000;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:#ffffff;
+  font-size:18px;
+  font-weight:700;
+  transition:transform var(--transition), opacity var(--transition);
+}
+
+.hero-btn:hover{
+  transform:translateY(-2px);
+  opacity:0.9;
+}
+
+.hero-btn span{
+  font-size:24px;
+  line-height:1;
+  margin-top:-1px;
+}.services-hero{
+  width:100%;
+  padding-top:28px;
+  padding-bottom:20px;
+  background:var(--bg);
+  overflow:visible;
+}
+
+.services-hero__wrap{
+  display:grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 560px);
+  align-items:start;
+  gap:20px;
+}
+
+.services-copy{
+  padding-left:8px;
+  padding-top:18px;
+  max-width:620px;
+}
+
+.services-visual{
+  position:relative;
+  top:-170px;            /* pushes the image up */
+  align-self:start;
+  width:100%;
+  height:520px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  margin-top:0;
+  margin-right:0;
+  overflow:visible;
+}
+
+.visual-stack{
+  position:relative;
+  width:145%;            /* bigger image */
+  height:145%;
+  transform:translateY(-10px);
+}
+
+.visual-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center right;
+  opacity:0;
+  transition:opacity 0.5s ease;
+  pointer-events:none;
+}
+
+.visual-img.active{
+  opacity:1;
+}
+    /* RESPONSIVE */
+    @media (max-width: 1180px){
+      .services-title{
+        font-size:74px;
+      }
+
+      .services-description{
+        font-size:18px;
+      }
+
+      .services-visual{
+        height:560px;
+      }
+    }
+
+    @media (max-width: 980px){
+      .container{
+        width:min(100% - 40px, var(--container));
+      }
+
+      .nav-links{
+        gap:36px;
+      }
+
+      .services-hero__wrap{
+        grid-template-columns:1fr;
+        gap:24px;
+      }
+
+      .services-copy{
+        padding-left:0;
+        padding-top:0;
+        max-width:100%;
+      }
+
+      .services-visual{
+        height:540px;
+      }
+    }
+
+    @media (max-width: 760px){
+      .nav{
+        height:82px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .logo img{
+        width:110px;
+      }
+
+      .nav-cta{
+        height:48px;
+        padding-inline:20px;
+        font-size:15px;
+      }
+
+      .services-hero{
+        padding-top:22px;
+        padding-bottom:44px;
+      }
+
+      .services-title{
+        font-size:54px;
+        line-height:0.96;
+      }
+
+      .services-description{
+        font-size:16px;
+        max-width:100%;
+      }
+
+      .hero-btn{
+        height:56px;
+        padding-inline:26px;
+        font-size:16px;
+      }
+
+      .services-visual{
+        height:430px;
+      }
+    }
+
+    @media (max-width: 520px){
+      .container{
+        width:min(100% - 22px, var(--container));
+      }
+
+      .services-title{
+        font-size:46px;
+      }
+
+      .services-kicker{
+        font-size:15px;
+      }
+
+      .services-description{
+        line-height:1.35;
+      }
+
+      .services-visual{
+        height:380px;
+      }
+    }
+    .title-dot{
+  display:inline-block;
+  margin-left:6px;
+}
+@media (max-width: 640px) {
+  .services-hero__wrap {
+    width: calc(100% - 40px);
+    margin: 0 auto;
+  }
+
+  .services-copy {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .services-visual {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .visual-stack {
+    width: 100%;
+    transform: translateY(0);
+  }
+}/* Navbar */
+.site-header {
+  background: #000;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 3px solid rgba(255,255,255,0.18);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  flex: 0 0 auto;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nav-links a {
+  color: #fff;
+  opacity: 0.92;
+  transition: opacity 180ms ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.6;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px 13px 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.cta span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Mobile toggle button hidden on desktop */
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Mobile drawer */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 30;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(82vw, 320px);
+  height: 100vh;
+  background: #111;
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+  z-index: 40;
+  padding: 22px;
+  box-shadow: -12px 0 30px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.menu-close {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  color: #fff;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mobile-nav a {
+  color: #fff;
+}
+
+.mobile-cta {
+  width: fit-content;
+}
+
+/* Open state */
+.site-header.menu-open .mobile-menu {
+  transform: translateX(0);
+}
+
+.site-header.menu-open .mobile-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Phone view */
+@media (max-width: 768px) {
+  .nav {
+    padding: 14px 0;
+  }
+
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+}
+/* PHONE FIX */
+@media (max-width: 768px) {
+
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  * {
+    max-width: 100% !important;
+  }
+
+  .container {
+    width: calc(100% - 24px) !important; /* wider */
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .mobile-menu {
+    width: 300px !important; /* slightly wider menu */
+    max-width: 90vw !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+   <header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Home">Cossé</a>
+
+    <nav class="nav-links desktop-nav" aria-label="Primary navigation">
+      <a href="index.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+
+    <a href="contact.html" class="cta desktop-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      ☰
+    </button>
+  </div>
+
+  <div class="mobile-overlay" id="overlay"></div>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="menu-close" aria-label="Close menu">×</button>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+
+    <a href="contact.html" class="cta mobile-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+  </aside>
+</header>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const toggleBtn = document.querySelector(".menu-toggle");
+  const closeBtn = document.querySelector(".menu-close");
+  const overlay = document.getElementById("overlay");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  function openMenu() {
+    header.classList.add("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    mobileMenu.setAttribute("aria-hidden", "false");
+  }
+
+  function closeMenu() {
+    header.classList.remove("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    mobileMenu.setAttribute("aria-hidden", "true");
+  }
+
+  toggleBtn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>
+<section class="services-hero">
+  <div class="container services-hero__wrap">
+
+    <div class="services-copy">
+      <p class="services-kicker">Services</p>
+      <h1 class="services-title">Solutions that create impact<span class="title-dot">.</span></h1>
+      <p class="services-description">
+        From strategy to execution, we offer end-to-end marketing solutions that help brands grow, connect and lead.
+      </p>
+      <a href="contact.html" class="hero-btn">
+        Let’s work together
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="services-visual">
+      <div class="visual-stack">
+        <img src="images/image-removebg-preview.png" alt="Hero visual 1" class="visual-img active" id="img1">
+        <img src="images/image2-removebg-preview.png" alt="Hero visual 2" class="visual-img" id="img2">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const images = document.querySelectorAll(".visual-img");
+  let current = 0;
+
+  setInterval(() => {
+    images[current].classList.remove("active");
+    current = (current + 1) % images.length;
+    images[current].classList.add("active");
+  }, 2000);
+</script>
+<section class="cosseservices">
+  <div class="cosseservices__container">
+    <div class="cosseservices__top">
+      <div class="cosseservices__heading">
+        <p class="cosseservices__kicker">WHAT WE DO</p>
+        <h2 class="cosseservices__title">
+          We help brands at every<br />
+          stage of their journey.
+        </h2>
+      </div>
+
+      <p class="cosseservices__intro">
+        Every service is crafted to solve real problems, spark growth and build lasting brand value.
+      </p>
+    </div>
+
+    <div class="cosseservices__grid">
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:monitor.svg?color=%23ffffff" alt="Advertising icon" />
+        <h3>Advertising</h3>
+        <p>
+          We create strategic, high-performing campaigns designed to capture attention and convert audiences into customers. From concept to execution, every ad is built to align with your brand and deliver measurable results across digital and traditional platforms.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:layout-list.svg?color=%23ffffff" alt="Media management icon" />
+        <h3>Media Management</h3>
+        <p>
+          We plan, buy, and optimize media placements to ensure your brand reaches the right audience at the right time. Our data-driven approach maximizes visibility, efficiency, and return on investment across all channels.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:bar-chart-3.svg?color=%23ffffff" alt="Cause marketing icon" />
+        <h3>Cause Marketing</h3>
+        <p>
+          We help brands connect with purpose by aligning them with meaningful social causes. Through authentic storytelling and strategic partnerships, we build campaigns that inspire trust, loyalty, and long-term brand value.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:video.svg?color=%23ffffff" alt="Content development icon" />
+        <h3>Content Development</h3>
+        <p>
+          We craft compelling content that speaks to your audience and strengthens your brand voice. From visuals to copy, every piece is designed to engage, inform, and drive action across all touchpoints.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:book-open.svg?color=%23ffffff" alt="Storytelling icon" />
+        <h3>Storytelling</h3>
+        <p>
+          We turn your brand into a narrative people remember. By blending creativity with strategy, we create stories that emotionally connect with your audience and position your brand with clarity and depth.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:palette.svg?color=%23ffffff" alt="Branding and design icon" />
+        <h3>Branding and Design</h3>
+        <p>
+          We build distinctive brand identities that stand out in competitive markets. From logos to full visual systems, we create a consistent, creative and strong visual presence that reflects your brand’s essence.
+        </p>
+      </article>
+
+      <article class="cosseservices__card">
+        <img class="cosseservices__icon" src="https://api.iconify.design/lucide:screen-share.svg?color=%23ffffff" alt="Channel management icon" />
+        <h3>Channel Management</h3>
+        <p>
+          We manage and optimize your presence across multiple platforms to ensure consistency and performance. From social media to digital channels, we keep your brand active, relevant, and engaging everywhere your audience is.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cosseservices,
+  .cosseservices * {
+    box-sizing: border-box;
+  }
+
+  .cosseservices {
+    width: 100%;
+    background: #111111;
+    color: #ffffff;
+    padding: 92px 0 84px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .cosseservices__container {
+    width: min(100% - 72px, 1280px);
+    margin: 0 auto;
+  }
+
+  .cosseservices__top {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 72px;
+    align-items: start;
+    margin-bottom: 46px;
+  }
+
+  .cosseservices__kicker {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .cosseservices__title {
+    margin: 0;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    font-weight: 800;
+    color: #ffffff;
+    max-width: 640px;
+  }
+
+  .cosseservices__intro {
+    margin: 0;
+    max-width: 470px;
+    padding-top: 28px;
+    font-size: 18px;
+    line-height: 1.38;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .cosseservices__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cosseservices__card {
+    background: #232323;
+    border-radius: 16px;
+    padding: 22px 20px 20px;
+    min-height: 270px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .cosseservices__card:hover {
+    transform: translateY(-4px);
+    background: #272727;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .cosseservices__icon {
+    width: 32px;
+    height: 32px;
+    display: block;
+    margin-bottom: 18px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  }
+
+  .cosseservices__card h3 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .cosseservices__card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  @media (max-width: 1180px) {
+    .cosseservices__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 980px) {
+    .cosseservices__container {
+      width: min(100% - 40px, 1280px);
+    }
+
+    .cosseservices__top {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+
+    .cosseservices__intro {
+      padding-top: 0;
+    }
+
+    .cosseservices__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cosseservices {
+      padding: 70px 0 60px;
+    }
+
+    .cosseservices__container {
+      width: min(100% - 22px, 1280px);
+    }
+
+    .cosseservices__title {
+      font-size: 42px;
+      line-height: 1.02;
+    }
+
+    .cosseservices__intro {
+      font-size: 16px;
+    }
+
+    .cosseservices__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .cosseservices__card {
+      min-height: auto;
+    }
+
+    .cosseservices__card h3 {
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 640px) {
+  .cosseservices__container {
+    width: calc(100% - 40px);
+  }
+
+  .cosseservices__top,
+  .cosseservices__grid {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cosseservices__card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+</style><section class="process-section">
+  <style>
+    .process-section {
+  
+      background: #fff;
+      padding: 56px 40px;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111;
+    }
+
+    .process-wrap {
+      max-width: 1120px;
+        margin-top: 10vh;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .process-left {
+      padding-top: 10px;
+    }
+
+    .process-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+      color: #111;
+    }
+
+    .process-kicker::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #111;
+      display: inline-block;
+    }
+.process-title{
+  margin: 0;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.process-title span{
+  display: block;
+}
+    .process-copy {
+      margin: 18px 0 0;
+      max-width: 280px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #2f2f2f;
+    }
+
+    .process-image {
+      margin-top: 28px;
+      margin-left: -38px;
+      width: 100%;
+      max-width: 370px;
+    }
+
+    .process-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .process-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 42px 18px 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 12px 0 14px;
+      border-bottom: 1px solid #d9d9d9;
+    }
+
+    .process-item:first-child {
+      padding-top: 4px;
+    }
+
+    .process-num {
+      font-size: 14px;
+      line-height: 1;
+      color: #8a8a8a;
+      padding-top: 8px;
+      text-align: left;
+      letter-spacing: 0.01em;
+    }
+
+    .process-divider {
+      width: 1px;
+      height: 34px;
+      background: #d6d6d6;
+      justify-self: center;
+      margin-top: 2px;
+    }
+
+    .process-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f3f3f3;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+      flex: 0 0 32px;
+    }
+
+    .process-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #343434;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .process-content h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .process-content p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #3b3b3b;
+      max-width: 360px;
+    }
+
+    @media (max-width: 860px) {
+      .process-section {
+        padding: 40px 20px;
+      }
+
+      .process-wrap {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .process-title {
+        max-width: none;
+      }
+
+      .process-copy {
+        max-width: 34ch;
+      }
+
+      .process-image {
+        max-width: 220px;
+      }
+
+      .process-item {
+        grid-template-columns: 36px 14px 40px 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .process-section {
+        padding: 32px 16px;
+      }
+
+      .process-title {
+        font-size: 34px;
+      }
+
+      .process-copy {
+        font-size: 14px;
+      }
+
+      .process-item {
+        grid-template-columns: 30px 12px 34px 1fr;
+        gap: 8px;
+      }
+
+      .process-num {
+        font-size: 12px;
+      }
+
+      .process-content h3 {
+        font-size: 15px;
+      }
+
+      .process-content p {
+        font-size: 10.5px;
+      }
+    }
+    @media (max-width: 520px) {
+  .process-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .process-wrap {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .process-left,
+  .process-list {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .process-image {
+    margin-left: 0;
+  }
+}
+  </style>
+
+  <div class="process-wrap">
+    <div class="process-left">
+      <p class="process-kicker">OUR PROCESS</p>
+  <h2 class="process-title">
+  <span>HOW WE</span>
+  <span>WORK</span>
+</h2>
+      <p class="process-copy">
+        A refined process built to deliver clarity, creativity, and measurable growth.
+      </p>
+
+      <div class="process-image">
+        <img src="images/Capture-removebg-preview.png" alt="" />
+      </div>
+    </div>
+
+    <ol class="process-list">
+      <li class="process-item">
+        <div class="process-num">01</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M16 16l5 5"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Research &amp; Surveys</h3>
+          <p>We gather insights through data, user behavior, and market analysis to identify opportunities.</p>
+        </div>
+      </li>
+
+      <li class="process-item">
+        <div class="process-num">02</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M7.2 7.2l1.6 1.6M15.2 15.2l1.6 1.6M16.8 7.2l-1.6 1.6M8.8 15.2l-1.6 1.6"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Strategy Development</h3>
+          <p>We define a clear roadmap tailored to your goals, ensuring every action aligns with measurable growth.</p>
+        </div>
+      </li>
+
+      <li class="process-item">
+        <div class="process-num">03</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l4.2 8.5-4.2 2.3-4.2-2.3L12 3z"></path>
+            <path d="M8.5 13.8h7l-3.5 7-3.5-7z"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Conceptualization</h3>
+          <p>We transform ideas into creative directions that reflect your brand and connect with your audience.</p>
+        </div>
+      </li>
+
+      <li class="process-item">
+        <div class="process-num">04</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 19h10"></path>
+            <path d="M9 19V9l3-5 3 5v10"></path>
+            <path d="M9 12h6"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Concept Test</h3>
+          <p>We validate ideas through feedback and performance indicators to ensure effectiveness before launch.</p>
+        </div>
+      </li>
+
+      <li class="process-item">
+        <div class="process-num">05</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 18l6-6 4 4 8-8"></path>
+            <path d="M15 8h6v6"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Implementation</h3>
+          <p>We execute with precision across all platforms, maintaining consistency and quality at every step.</p>
+        </div>
+      </li>
+
+      <li class="process-item">
+        <div class="process-num">06</div>
+        <div class="process-divider"></div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V5"></path>
+            <path d="M10 19V9"></path>
+            <path d="M16 19V12"></path>
+            <path d="M22 19H2"></path>
+          </svg>
+        </div>
+        <div class="process-content">
+          <h3>Evaluation</h3>
+          <p>We analyze results, optimize performance, and refine strategies for continuous improvement.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="cs-section">
+  <div class="cs-container">
+    <div class="cs-grid">
+      <div class="cs-image-wrap">
+        <img src="images/bf0cbea8d767fe8b0b8f24c52c8ad8672686501f.png" alt="Custom solutions mockup" class="cs-image" />
+      </div>
+
+      <div class="cs-content">
+        <p class="cs-kicker">CUSTOM SOLUTIONS</p>
+        <h2 class="cs-title">
+          Have a unique challenge?<br />
+          We’ve got you.
+        </h2>
+        <p class="cs-description">
+          Every brand is different. We create tailored strategies and solutions
+          designed to meet your specific goals and drive real results.
+        </p>
+        <a href="contact.html" class="cs-btn">
+          <span>Start a Project</span>
+          <span class="cs-btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>.cs-section,
+.cs-section * {
+  box-sizing: border-box;
+}
+
+.cs-section {
+  width: 100%;
+  background: #ffffff;
+  padding: 72px 0 60px; /* more space at the bottom */
+  min-height: 700px;     /* optional: makes the whole section taller */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #111111;
+}
+
+.cs-container {
+  width: min(100% - 72px, 1180px);
+  margin: 0 auto;
+}
+
+  .cs-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .cs-image-wrap {
+    width: 100%;
+    max-width: 410px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    background: #f4f4f4;
+  }
+
+  .cs-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .cs-content {
+    max-width: 520px;
+  }
+
+  .cs-kicker {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #121212;
+  }
+
+  .cs-title {
+    margin: 0 0 14px;
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    font-weight: 800;
+    color: #111111;
+  }
+
+  .cs-description {
+    margin: 0 0 26px;
+    max-width: 430px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #222222;
+    font-weight: 500;
+  }
+
+  .cs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 54px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  }
+
+  .cs-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+
+  .cs-btn-arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  @media (max-width: 900px) {
+    .cs-section {
+      padding: 56px 0;
+    }
+
+    .cs-container {
+      width: min(100% - 32px, 1180px);
+    }
+
+    .cs-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .cs-image-wrap {
+      max-width: 520px;
+    }
+
+    .cs-content {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cs-container {
+      width: min(100% - 20px, 1180px);
+    }
+
+    .cs-title {
+      font-size: 34px;
+    }
+
+    .cs-description {
+      font-size: 14px;
+    }
+
+    .cs-btn {
+      height: 50px;
+      padding: 0 20px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 560px) {
+  .cs-container {
+    width: calc(100% - 40px);
+  }
+
+  .cs-grid {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cs-image-wrap {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .cs-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+</style>
+
+<footer class="cosse-footer">
+  <div class="cosse-footer__top">
+    <div class="cosse-footer__inner">
+      <div class="cosse-footer__hero">
+        <div class="cosse-footer__hero-text">
+          <h2>Let’s build something<br />great together.</h2>
+        </div>
+
+        <a href="contact.html" class="cosse-footer__cta">
+          <span>Start a project</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cosse-footer__bottom">
+    <div class="cosse-footer__inner">
+      <div class="cosse-footer__grid">
+        <div class="cosse-footer__brand">
+          <a href="index.html" class="cosse-footer__logo" aria-label="Cossé Home">
+            <img src="images/Capture-removebg-preview (2).png" alt="Cossé" />
+          </a>
+
+          <p class="cosse-footer__tagline">
+            A creative marketing agency<br />
+            building brands that grow.
+          </p>
+
+          <div class="cosse-footer__socials" aria-label="Social links">
+            <a href="#" aria-label="LinkedIn" class="cosse-footer__social">in</a>
+            <a href="#" aria-label="X" class="cosse-footer__social">X</a>
+          </div>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Navigation</h3>
+          <a href="index.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="portfolio.html">Portfolio</a>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Services</h3>
+          <a href="#services">Advertising</a>
+          <a href="#services">Media management</a>
+          <a href="#services">Cause marketing</a>
+          <a href="#services">Content development</a>
+          <a href="#services">Story telling</a>
+          <a href="#services">Branding and Design</a>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Let’s connect</h3>
+          <a href="mailto:info@cosseltd.com">info@cosseltd.com</a>
+          <a href="tel:+2349095966857">+2349095966857</a>
+          <a href="https://www.cosseltd.com" target="_blank" rel="noopener noreferrer">www.cosseltd.com</a>
+        </div>
+      </div>
+
+      <div class="cosse-footer__divider"></div>
+
+      <div class="cosse-footer__copyright">
+        © 2026 Cossé. All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .cosse-footer {
+    margin-top: 110px;
+    width: 100%;
+    background: #222222;
+    color: #ffffff;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .cosse-footer__top {
+    width: 100%;
+    background: #333333;
+    padding: 48px 0 46px;
+  }
+
+  .cosse-footer__bottom {
+    width: 100%;
+    background: #222222;
+    padding: 48px 0 22px;
+  }
+
+  .cosse-footer__inner {
+    width: min(100% - 72px, 1240px);
+    margin: 0 auto;
+  }
+
+  .cosse-footer__hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cosse-footer__hero-text h2 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .cosse-footer__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 28px;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .cosse-footer__cta:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .cosse-footer__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.8fr 1fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .cosse-footer__brand {
+    padding-top: 6px;
+  }
+
+  .cosse-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 22px;
+  }
+
+  .cosse-footer__logo img {
+    width: 165px;
+    height: auto;
+    display: block;
+  }
+
+  .cosse-footer__tagline {
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 280px;
+  }
+
+  .cosse-footer__socials {
+    display: flex;
+    gap: 14px;
+  }
+
+  .cosse-footer__social {
+    width: 30px;
+    height: 30px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .cosse-footer__col h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .cosse-footer__col a {
+    display: block;
+    width: fit-content;
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+  }
+
+  .cosse-footer__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cosse-footer__divider {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.16);
+    margin-top: 28px;
+  }
+
+  .cosse-footer__copyright {
+    padding-top: 16px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  @media (max-width: 980px) {
+    .cosse-footer__inner {
+      width: min(100% - 32px, 1240px);
+    }
+
+    .cosse-footer__hero {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cosse-footer__cta {
+      padding: 16px 24px;
+      font-size: 16px;
+    }
+
+    .cosse-footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .cosse-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cosse-footer {
+      margin-top: 72px;
+    }
+
+    .cosse-footer__top {
+      padding: 36px 0;
+    }
+
+    .cosse-footer__bottom {
+      padding: 34px 0 18px;
+    }
+
+    .cosse-footer__inner {
+      width: min(100% - 20px, 1240px);
+    }
+
+    .cosse-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .cosse-footer__logo img {
+      width: 140px;
+    }
+
+    .cosse-footer__tagline {
+      font-size: 18px;
+    }
+
+    .cosse-footer__divider {
+      margin-top: 22px;
+    }
+  }
+  .cosse-footer {
+  margin-top: -1vh!important;
+}
+
+@media (max-width: 640px) {
+  .cosse-footer__hero-text,
+  .cosse-footer__cta,
+  .cosse-footer__brand,
+  .cosse-footer__col {
+    margin-left: 10px;
+  }
+
+  .cosse-footer__logo img,
+  .cosse-footer__socials {
+    margin-left: 10px;
+  }
+}
+</style>
+</body>
+</html>

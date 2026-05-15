@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Hero</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #6b6b6b;
+      --black: #111111;
+      --card: #f7f7f7;
+      --white: #ffffff;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      --radius-xl: 32px;
+      --radius-pill: 999px;
+      --container: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #5a5a5a;
+      user-select: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: #1f1f1f;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta:hover {
+      background: #2f2f2f;
+      transform: translateY(-1px);
+    }
+
+    .cta span {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 22px 0 0;
+      background: #fff;
+    }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      height: clamp(540px, 72vh, 760px);
+      border-radius: var(--radius-xl);
+      background: #f3f3f3;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: #111;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(255,255,255,0.00) 22%, rgba(255,255,255,0.10));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .play-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 14px solid #202020;
+      margin-left: 4px;
+    }
+ /* Logo strip */
+  .footprint {
+    margin-top: 18px;
+    background: #111;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .footprint-inner {
+    padding: 14px 0 16px;
+  }
+
+  .footprint-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    padding-bottom: 12px;
+  }
+
+  .footprint-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .footprint-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .marquee {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    animation: marquee-left 24s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .logo-tile {
+    width: 140px;
+    height: 80px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .logo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  @keyframes marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  
+
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111;
+      line-height: 1;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav {
+        height: 78px;
+      }
+
+      .logo {
+        font-size: 26px;
+      }
+
+      .hero-panel {
+        height: 520px;
+      }
+
+      .footprint-top {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 20px, var(--container));
+      }
+
+      .hero {
+        padding-top: 12px;
+      }
+
+      .hero-panel {
+        height: 440px;
+        border-radius: 24px;
+      }
+
+      .cta {
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+
+      .logo-tile {
+        width: 84px;
+        height: 38px;
+      }
+    }
+    /* PHONE MEDIA QUERY */
+@media (max-width: 768px) {
+
+  .logo-tile {
+    width: 180px;   /* increased width */
+    height: 120px;  /* increased height */
+    padding: 14px;
+  }
+
+  .logo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+}
+
+/* Navbar */
+.site-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  flex: 0 0 auto;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.05em;
+  color: #4b4b4b;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nav-links a { opacity: 0.9; transition: opacity 180ms ease; }
+.nav-links a:hover { opacity: 0.55; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px 13px 24px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+}
+
+.cta span { font-size: 18px; line-height: 1; }
+
+/* Mobile toggle button hidden on desktop */
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+}
+
+/* Mobile drawer */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 30;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(82vw, 320px);
+  height: 100vh;
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+  z-index: 40;
+  padding: 22px;
+  box-shadow: -12px 0 30px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.menu-close {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mobile-nav a {
+  color: #111;
+}
+
+.mobile-cta {
+  width: fit-content;
+}
+
+/* Open state */
+.site-header.menu-open .mobile-menu {
+  transform: translateX(0);
+}
+
+.site-header.menu-open .mobile-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Phone view */
+@media (max-width: 768px) {
+  .nav {
+    padding: 14px 0;
+  }
+
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+  
+}
+/* PHONE FIX */
+@media (max-width: 768px) {
+
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  * {
+    max-width: 100% !important;
+  }
+
+  .container {
+    width: calc(100% - 24px) !important; /* wider */
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .mobile-menu {
+    width: 300px !important; /* slightly wider menu */
+    max-width: 90vw !important;
+  }
+}
+  </style>
+</head>
+<body><main id="home">
+  <section class="hero">
+    <video
+      class="hero-video"
+      src="images/istockphoto-1677843353-640_adpp_is.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+
+    <div class="hero-overlay"></div>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#home" aria-label="Home">Cossé</a>
+
+        <nav class="nav-links desktop-nav" aria-label="Primary navigation">
+          <a href="index.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="portfolio.html">Portfolio</a>
+        </nav>
+
+        <a href="contact.html" class="cta desktop-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          ☰
+        </button>
+      </div>
+
+      <div class="mobile-overlay" id="overlay"></div>
+
+      <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="menu-close" aria-label="Close menu">×</button>
+
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="index.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="portfolio.html">Portfolio</a>
+        </nav>
+
+        <a href="contact.html" class="cta mobile-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+      </aside>
+    </header>
+
+    <div class="hero-content">
+      <h1>Helping brands grow with purpose and precision.</h1>
+      <p>
+        We craft modern visuals, sleek interfaces, and memorable digital experiences that help your business stand out.
+      </p>
+    </div>
+  </section>
+</main>
+
+<style>
+  :root {
+    --radius-xl: 28px;
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.14);
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    z-index: -2;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.42),
+      rgba(0, 0, 0, 0.22) 30%,
+      rgba(0, 0, 0, 0.32)
+    );
+  }
+
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+    flex: 0 0 auto;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -0.05em;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.92;
+    transition: opacity 180ms ease;
+  }
+
+  .nav-links a:hover {
+    opacity: 0.6;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px 13px 24px;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  .cta span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+    z-index: 30;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(82vw, 320px);
+    height: 100vh;
+    background: #111;
+    transform: translateX(100%);
+    transition: transform 260ms ease;
+    z-index: 40;
+    padding: 22px;
+    box-shadow: -12px 0 30px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .menu-close {
+    align-self: flex-end;
+    border: 0;
+    background: transparent;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .mobile-nav a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .mobile-cta {
+    width: fit-content;
+  }
+
+  .site-header.menu-open .mobile-menu {
+    transform: translateX(0);
+  }
+
+  .site-header.menu-open .mobile-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .hero-content {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: min(900px, calc(100% - 40px));
+    text-align: center;
+    color: #fff;
+  }
+
+  .hero-content h1 {
+    margin: 0;
+    font-size: clamp(38px, 6vw, 78px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 900;
+  }
+
+  .hero-content p {
+    margin: 18px auto 0;
+    max-width: 620px;
+    font-size: clamp(15px, 1.6vw, 20px);
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 768px) {
+    .nav {
+      padding: 14px 0;
+    }
+
+    .desktop-nav,
+    .desktop-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+    }
+
+    .brand {
+      font-size: 24px;
+    }
+
+    .container {
+      width: calc(100% - 24px);
+    }
+
+    .mobile-menu {
+      width: 300px;
+      max-width: 90vw;
+    }
+
+    .hero-content {
+      top: 56%;
+      width: calc(100% - 28px);
+    }
+
+    .hero-content p {
+      margin-top: 14px;
+    }
+  }
+  @media (max-width: 768px) {
+  .footprint {
+    margin-top: 14px !important;
+    overflow: hidden !important;
+  }
+
+  .footprint-inner {
+    padding: 12px 0 14px !important;
+  }
+
+  .footprint-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .footprint-title {
+    font-size: 12px !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  .footprint-subtitle {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    margin-top: 2px !important;
+  }
+
+  .marquee {
+    width: 100% !important;
+  }
+
+  .marquee-track {
+    gap: 12px !important;
+    animation: marquee-left 18s linear infinite !important;
+  }
+}
+@media (max-width: 768px) {
+  .footprint {
+    margin-top: -0vh !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .footprint-inner {
+    padding: 6px 0 8px !important;
+  }
+
+  .footprint-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .footprint-title {
+    font-size: 12px !important;
+    letter-spacing: 0.12em !important;
+    margin: 0 !important;
+  }
+
+  .footprint-subtitle {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  .marquee {
+    width: 100% !important;
+  }
+
+  .marquee-track {
+    gap: 10px !important;
+    animation: marquee-left 18s linear infinite !important;
+  }
+}
+</style>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const toggleBtn = document.querySelector(".menu-toggle");
+  const closeBtn = document.querySelector(".menu-close");
+  const overlay = document.getElementById("overlay");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  function openMenu() {
+    header.classList.add("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    mobileMenu.setAttribute("aria-hidden", "false");
+  }
+
+  function closeMenu() {
+    header.classList.remove("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    mobileMenu.setAttribute("aria-hidden", "true");
+  }
+
+  toggleBtn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>
+
+      <section class="footprint" aria-label="Trusted by ambitious brands " style="margin-top: -10vh;">
+        <div class="container footprint-inner">
+          <div class="footprint-top">
+            <div>
+              <p class="footprint-title">OUR FOOTPRINT</p>
+              <p class="footprint-subtitle">Trusted by ambitious brands</p>
+            </div>
+          </div>
+
+         <div class="marquee">
+      <div class="marquee-track">
+        <!-- First set -->
+        <div class="logo-tile"><img src="images/05.05.2026_13.33.49_REC 2.png" alt="FIRS"></div>
+        <div class="logo-tile"><img src="images/64f39a8ddddecadb8974e9e2005e51ebba9c2685 (1).png" alt="Ecobank"></div>
+        <div class="logo-tile"><img src="images/05.05.2026_13.32.53_REC 2.png" alt="Nigeria NewsDirect"></div>
+        <div class="logo-tile"><img src="images/f2c4a4e90bf209d4ab17f4672906fbc193a55371 (1).png" alt="UBA"></div>
+        <div class="logo-tile"><img src="images/5d4d77763f11fab20152e9a0b52fa1105da83387.png" alt="UAC"></div>
+        <div class="logo-tile"><img src="images/09c1ad648c5847fa29cb2ba78edf72b7e3277fa5.png" alt="PZ Cussons"></div>
+        <div class="logo-tile"><img src="images/0b64f01853aea5896a69dc4b04508d8aa0d1eea2.png" alt="MTN"></div>
+
+         <div class="logo-tile"><img src="images/05.05.2026_13.33.49_REC 2.png" alt="FIRS"></div>
+        <div class="logo-tile"><img src="images/64f39a8ddddecadb8974e9e2005e51ebba9c2685 (1).png" alt="Ecobank"></div>
+        <div class="logo-tile"><img src="images/05.05.2026_13.32.53_REC 2.png" alt="Nigeria NewsDirect"></div>
+        <div class="logo-tile"><img src="images/f2c4a4e90bf209d4ab17f4672906fbc193a55371 (1).png" alt="UBA"></div>
+        <div class="logo-tile"><img src="images/5d4d77763f11fab20152e9a0b52fa1105da83387.png" alt="UAC"></div>
+        <div class="logo-tile"><img src="images/09c1ad648c5847fa29cb2ba78edf72b7e3277fa5.png" alt="PZ Cussons"></div>
+        <div class="logo-tile"><img src="images/0b64f01853aea5896a69dc4b04508d8aa0d1eea2.png" alt="MTN"></div>
+      </div>
+    </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
+<section class="dna-section" style="margin-top: 24px;">
+  <div class="dna-container">
+    <div class="dna-header">
+      <div class="dna-left">
+        <p class="dna-kicker">OUR DNA</p>
+        <h2 class="dna-title">The principles that shape the brands we build.</h2>
+      </div>
+
+      <div class="dna-right">
+        <p class="dna-description">
+          We're not defined by what we make we're defined by how we make it.
+          These four principles are the code behind every decision, every idea,
+          and every piece of work that leaves our doors.
+        </p>
+
+        <a href="service.html" class="dna-link">
+          Explore Services <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dna-cards">
+      <article class="dna-card">
+        <div class="dna-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z"/>
+          </svg>
+        </div>
+        <h3>Heart</h3>
+        <p>We put everything we have into everything we do.</p>
+      </article>
+
+      <article class="dna-card">
+        <div class="dna-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 2H5C3.9 2 3 2.9 3 4v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 18c-2.76 0-5-2.24-5-5h2a3 3 0 0 0 6 0h2c0 2.76-2.24 5-5 5zm3-11H8V7h7v2z"/>
+          </svg>
+        </div>
+        <h3>Can Do</h3>
+        <p>We go to any length to deliver on our promises.</p>
+      </article>
+
+      <article class="dna-card">
+        <div class="dna-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L4 14h6l-1 8 11-14h-6l-1-6z"/>
+          </svg>
+        </div>
+        <h3>Will Do</h3>
+        <p>We always deliver impactful ideas that challenge the status quo.</p>
+      </article>
+
+      <article class="dna-card">
+        <div class="dna-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.22-1.12.53-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.69 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.22 1.12-.53 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/>
+          </svg>
+        </div>
+        <h3>Ecclectic</h3>
+        <p>Youthful, mold breaking, tangential thinking and delivery.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  :root {
+    --text: #111111;
+    --muted: #4d4d4d;
+    --card-bg: #f3f3f3;
+    --accent: #ff3aa7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .dna-section {
+    background: #ffffff;
+    color: var(--text);
+    padding: 120px 0 84px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .dna-container {
+    width: min(100% - 32px, 1200px);
+    margin: 0 auto;
+  }
+
+  .dna-header {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: start;
+    margin-bottom: 42px;
+  }
+
+  .dna-kicker {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .dna-title {
+    margin: 0;
+    max-width: 520px;
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+
+  .dna-right {
+    padding-top: 8px;
+  }
+
+  .dna-description {
+    margin: 0 0 18px;
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #222222;
+  }
+
+  .dna-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    padding-bottom: 6px;
+  }
+
+  .dna-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  .dna-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .dna-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 22px 26px;
+    min-height: 204px;
+  }
+
+  .dna-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    color: #000000;
+  }
+
+  .dna-card h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .dna-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #222222;
+    max-width: 220px;
+  }
+
+  @media (max-width: 980px) {
+    .dna-header {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .dna-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dna-section {
+      padding: 56px 0 64px;
+    }
+
+    .dna-container {
+      width: min(100% - 20px, 1200px);
+    }
+
+    .dna-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .dna-card {
+      min-height: unset;
+    }
+  }
+  @media (max-width: 640px) {
+  .dna-container {
+    width: calc(100% - 40px);
+  }
+
+  .dna-header,
+  .dna-cards {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+</style>
+<section class="selected-work">
+  <div class="selected-work__inner">
+    <div class="selected-work__header">
+      <div class="selected-work__copy">
+        <p class="selected-work__kicker">SELECTED WORK</p>
+        <h2 class="selected-work__title">Ideas that deliver<br />real results.</h2>
+      </div>
+
+      <a href="#projects" class="selected-work__link">
+        <span>View all projects</span>
+        <span aria-hidden="true" class="selected-work__arrow">→</span>
+      </a>
+    </div>
+
+    <div class="selected-work__grid">
+      <a href="#project-1" class="work-card">
+        <img src="images/Screenshot 2026-03-11 163849 9.png" alt="Selected work project 1" />
+      </a>
+
+      <a href="#project-2" class="work-card">
+        <img src="images/Screenshot 2026-03-11 163849 7.png" alt="Selected work project 2" />
+      </a>
+
+      <a href="#project-3" class="work-card">
+        <img src="images/Screenshot 2026-03-11 163849 8.png" alt="Selected work project 3" />
+      </a>
+
+      <a href="#project-4" class="work-card">
+        <img src="images/Screenshot 2026-03-11 163849 6.png" alt="Selected work project 4" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .selected-work {
+    background: #1f1f1f;
+    padding: 40px 0 44px;
+    color: #fff;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    width: 100%;
+  }
+
+  .selected-work__inner {
+    width: min(100% - 72px, 1280px);
+    margin: 0 auto;
+  }
+
+  .selected-work__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .selected-work__kicker {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    opacity: 0.95;
+  }
+
+  .selected-work__title {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+
+  .selected-work__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0.95;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .selected-work__link:hover {
+    opacity: 0.7;
+    transform: translateX(2px);
+  }
+
+  .selected-work__arrow {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .selected-work__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+  }
+
+  .work-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 22px;
+    aspect-ratio: 0.78 / 1;
+    background: #2a2a2a;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    transform: translateZ(0);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 980px) {
+    .selected-work__inner {
+      width: min(100% - 32px, 1280px);
+    }
+
+    .selected-work__header {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 22px;
+    }
+
+    .selected-work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .selected-work {
+      padding: 28px 0 32px;
+    }
+
+    .selected-work__inner {
+      width: min(100% - 20px, 1280px);
+    }
+
+    .selected-work__title {
+      font-size: 34px;
+      line-height: 1.02;
+    }
+
+    .selected-work__link {
+      font-size: 15px;
+    }
+
+    .selected-work__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .work-card {
+      border-radius: 18px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .selected-work__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .work-card {
+      aspect-ratio: 0.78 / 1;
+    }
+  }
+  @media (max-width: 560px) {
+  .selected-work__inner {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 420px) {
+  .selected-work__inner {
+    width: calc(100% - 40px);
+  }
+}
+  
+</style>
+<footer class="cosse-footer">
+  <div class="cosse-footer__top">
+    <div class="cosse-footer__inner">
+      <div class="cosse-footer__hero">
+        <div class="cosse-footer__hero-text">
+          <h2>Let’s build something<br />great together.</h2>
+        </div>
+
+        <a href="#contact" class="cosse-footer__cta">
+          <span>Start a project</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cosse-footer__bottom">
+    <div class="cosse-footer__inner">
+      <div class="cosse-footer__grid">
+        <div class="cosse-footer__brand">
+          <a href="contact.html" class="cosse-footer__logo" aria-label="Cossé Home">
+            <img src="images/Capture-removebg-preview (2).png" alt="Cossé" />
+          </a>
+
+          <p class="cosse-footer__tagline">
+            A creative marketing agency<br />
+            building brands that grow.
+          </p>
+
+          <div class="cosse-footer__socials" aria-label="Social links">
+            <a href="#" aria-label="LinkedIn" class="cosse-footer__social">in</a>
+            <a href="#" aria-label="X" class="cosse-footer__social">X</a>
+          </div>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Navigation</h3>
+          <a href="index.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="portfolio.html">Portfolio</a>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Services</h3>
+          <a href="#services">Advertising</a>
+          <a href="#services">Media management</a>
+          <a href="#services">Cause marketing</a>
+          <a href="#services">Content development</a>
+          <a href="#services">Story telling</a>
+          <a href="#services">Branding and Design</a>
+        </div>
+
+        <div class="cosse-footer__col">
+          <h3>Let’s connect</h3>
+          <a href="mailto:info@cosseltd.com">info@cosseltd.com</a>
+          <a href="tel:+2349095966857">+2349095966857</a>
+          <a href="https://www.cosseltd.com" target="_blank" rel="noopener noreferrer">www.cosseltd.com</a>
+        </div>
+      </div>
+
+      <div class="cosse-footer__divider"></div>
+
+      <div class="cosse-footer__copyright">
+        © 2026 Cossé. All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .cosse-footer {
+    margin-top: 110px;
+    width: 100%;
+    background: #222222;
+    color: #ffffff;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .cosse-footer__top {
+    width: 100%;
+    background: #333333;
+    padding: 48px 0 46px;
+  }
+
+  .cosse-footer__bottom {
+    width: 100%;
+    background: #222222;
+    padding: 48px 0 22px;
+  }
+
+  .cosse-footer__inner {
+    width: min(100% - 72px, 1240px);
+    margin: 0 auto;
+  }
+
+  .cosse-footer__hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cosse-footer__hero-text h2 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .cosse-footer__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 28px;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .cosse-footer__cta:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .cosse-footer__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.8fr 1fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .cosse-footer__brand {
+    padding-top: 6px;
+  }
+
+  .cosse-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 22px;
+  }
+
+  .cosse-footer__logo img {
+    width: 165px;
+    height: auto;
+    display: block;
+  }
+
+  .cosse-footer__tagline {
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 280px;
+  }
+
+  .cosse-footer__socials {
+    display: flex;
+    gap: 14px;
+  }
+
+  .cosse-footer__social {
+    width: 30px;
+    height: 30px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .cosse-footer__col h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .cosse-footer__col a {
+    display: block;
+    width: fit-content;
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+  }
+
+  .cosse-footer__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cosse-footer__divider {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.16);
+    margin-top: 28px;
+  }
+
+  .cosse-footer__copyright {
+    padding-top: 16px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  @media (max-width: 980px) {
+    .cosse-footer__inner {
+      width: min(100% - 32px, 1240px);
+    }
+
+    .cosse-footer__hero {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cosse-footer__cta {
+      padding: 16px 24px;
+      font-size: 16px;
+    }
+
+    .cosse-footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .cosse-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cosse-footer {
+      margin-top: 72px;
+    }
+
+    .cosse-footer__top {
+      padding: 36px 0;
+    }
+
+    .cosse-footer__bottom {
+      padding: 34px 0 18px;
+    }
+
+    .cosse-footer__inner {
+      width: min(100% - 20px, 1240px);
+    }
+
+    .cosse-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .cosse-footer__logo img {
+      width: 140px;
+    }
+
+    .cosse-footer__tagline {
+      font-size: 18px;
+    }
+
+    .cosse-footer__divider {
+      margin-top: 22px;
+    }
+  }
+  @media (max-width: 640px) {
+  .cosse-footer__hero-text,
+  .cosse-footer__cta,
+  .cosse-footer__brand,
+  .cosse-footer__col {
+    margin-left: 10px;
+  }
+
+  .cosse-footer__logo img,
+  .cosse-footer__socials {
+    margin-left: 10px;
+  }
+}
+</style>

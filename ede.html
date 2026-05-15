@@ -1,0 +1,216 @@
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Home">Cossé</a>
+
+    <nav class="nav-links desktop-nav" aria-label="Primary navigation">
+      <a href="index.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+
+    <a href="#contact" class="cta desktop-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      ☰
+    </button>
+  </div>
+
+  <div class="mobile-overlay" id="overlay"></div>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="menu-close" aria-label="Close menu">×</button>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+
+    <a href="#contact" class="cta mobile-cta">Let’s Talk <span aria-hidden="true">→</span></a>
+  </aside>
+</header>
+<style>/* Navbar */
+.site-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  flex: 0 0 auto;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.05em;
+  color: #4b4b4b;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nav-links a { opacity: 0.9; transition: opacity 180ms ease; }
+.nav-links a:hover { opacity: 0.55; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px 13px 24px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+}
+
+.cta span { font-size: 18px; line-height: 1; }
+
+/* Mobile toggle button hidden on desktop */
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+}
+
+/* Mobile drawer */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 30;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(82vw, 320px);
+  height: 100vh;
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+  z-index: 40;
+  padding: 22px;
+  box-shadow: -12px 0 30px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.menu-close {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mobile-nav a {
+  color: #111;
+}
+
+.mobile-cta {
+  width: fit-content;
+}
+
+/* Open state */
+.site-header.menu-open .mobile-menu {
+  transform: translateX(0);
+}
+
+.site-header.menu-open .mobile-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Phone view */
+@media (max-width: 768px) {
+  .nav {
+    padding: 14px 0;
+  }
+
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+}</style>
+<script>
+  const header = document.querySelector(".site-header");
+  const toggleBtn = document.querySelector(".menu-toggle");
+  const closeBtn = document.querySelector(".menu-close");
+  const overlay = document.getElementById("overlay");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  function openMenu() {
+    header.classList.add("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    mobileMenu.setAttribute("aria-hidden", "false");
+  }
+
+  function closeMenu() {
+    header.classList.remove("menu-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    mobileMenu.setAttribute("aria-hidden", "true");
+  }
+
+  toggleBtn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>
